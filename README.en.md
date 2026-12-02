@@ -21,7 +21,7 @@ The official Firebird 2.1.7 server does not include the [CORE-2095](https://gith
 
 ## CLI
 
-This PowerShell example migrates a database from a Firebird 2.5 server to Firebird 5.0 Embedded.
+Open PowerShell in the extracted ZIP directory. This example migrates a database from a Firebird 2.5 server to Firebird 5.0 Embedded. `--source` is a path as seen by the source server, and `--destination` is the path of the new local database file.
 
 ```powershell
 .\fbconverter.exe --convert --source C:\data\source.fdb --destination C:\data\migrated.fdb `
@@ -34,10 +34,12 @@ If the destination file already exists, fbconverter exits with code `2` and pres
 
 ## MCP
 
-Register the included `fbconverter_mcp.py` as a stdio server to call `convert_database` from an MCP client. It requires Python 3.11 or later and `uv`, and runs the `fbconverter.exe` in the same directory. [MCP configuration and tool arguments](https://github.com/tomneko/fbconverter/wiki/English-v2#use-an-mcp-client)
+Register the included `fbconverter_mcp.py` as a stdio server launched with `uv run --script` to call `convert_database` from an MCP client. It uses Python 3.11 or later, and `uv` downloads its dependencies on first launch. It runs the `fbconverter.exe` in the same directory. Set the `FBCONVERTER_EXE` environment variable to use another location. [MCP configuration and tool arguments](https://github.com/tomneko/fbconverter/wiki/English-v2#use-an-mcp-client)
 
 ## Development
 
-Build the Win32 and Win64 Release configurations with Delphi 13.1. Dependencies include Zeos 8.0-patches r8528 with the Firebird 1.0.3 compatibility patch, and AsyncCalls. [Build instructions and validation notes (Japanese)](dev_docs/ARCHITECTURE.md) · [English Wiki](https://github.com/tomneko/fbconverter/wiki/English-v2)
+Build the Win32 and Win64 Release configurations with Delphi 13.1. Dependencies include Zeos 8.0-patches r8528 with the Firebird 1.0.3 compatibility patch, and AsyncCalls at commit `dd26254`. [Build instructions and validation notes (Japanese)](dev_docs/ARCHITECTURE.md) · [v2.0 English guide](https://github.com/tomneko/fbconverter/wiki/English-v2)
+
+For Delphi implementation examples, start with the [source overview (Japanese)](dev_docs/ARCHITECTURE.md#ソースの構成), `TFBExtractor` in [uFBExtract.pas](Source/uFBExtract.pas) for schema and data extraction, and `TfrmMain.ProcessConvert` in [frmuMain.pas](Source/frmuMain.pas) for conversion control.
 
 fbconverter is released under the [MIT License](LICENSE). The release ZIPs include dependency licenses, corresponding source code for fbconverter and the patched DLLs, and build instructions.

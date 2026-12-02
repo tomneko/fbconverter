@@ -21,7 +21,7 @@ fbconverter は、Firebird のデータベースを別バージョンへ移行�
 
 ## CLI
 
-PowerShell から 2.5 のサーバーに接続し、5.0 Embedded のデータベースを作成する例です。
+展開した ZIP のフォルダで PowerShell を開き、2.5 のサーバーに接続して 5.0 Embedded のデータベースを作成する例です。`--source` は接続先サーバーから見たパス、`--destination` は手元に新規作成するファイルのパスです。
 
 ```powershell
 .\fbconverter.exe --convert --source C:\data\source.fdb --destination C:\data\migrated.fdb `
@@ -34,10 +34,12 @@ $LASTEXITCODE
 
 ## MCP
 
-同梱の `fbconverter_mcp.py` を stdio サーバーとして登録すると、MCP クライアントから `convert_database` を呼べます。Python 3.11 以降と `uv` が必要です。スクリプトと同じフォルダの `fbconverter.exe` を使います。[設定例とツール引数](dev_docs/ARCHITECTURE.md#mcp-から実行する)
+同梱の `fbconverter_mcp.py` を `uv run --script` で起動する stdio サーバーとして登録すると、MCP クライアントから `convert_database` を呼べます。Python 3.11 以降を使用し、初回起動時に `uv` が依存パッケージを取得します。スクリプトと同じフォルダの `fbconverter.exe` を使い、別の配置先は環境変数 `FBCONVERTER_EXE` で指定できます。[設定例とツール引数](dev_docs/ARCHITECTURE.md#mcp-から実行する)
 
 ## 開発
 
-Delphi 13.1 で Win32／Win64 Release をビルドできます。依存は Zeos 8.0-patches r8528（Firebird 1.0.3 対応パッチ適用）と AsyncCalls です。[ビルド手順と検証記録](dev_docs/ARCHITECTURE.md) · [日本語 Wiki](https://github.com/tomneko/fbconverter/wiki/Japanese)
+Delphi 13.1 で Win32／Win64 Release をビルドできます。依存は Zeos 8.0-patches r8528（Firebird 1.0.3 対応パッチ適用）と AsyncCalls のコミット `dd26254` です。[ビルド手順と検証記録](dev_docs/ARCHITECTURE.md) · [v2.0 日本語ガイド](https://github.com/tomneko/fbconverter/wiki/Japanese-v2)
+
+Delphi の実装を読む際は、[アーキテクチャのソース構成](dev_docs/ARCHITECTURE.md#ソースの構成)、[uFBExtract.pas](Source/uFBExtract.pas) の `TFBExtractor`（メタデータとデータの抽出）、[frmuMain.pas](Source/frmuMain.pas) の `TfrmMain.ProcessConvert`（変換全体の制御）を参照してください。
 
 fbconverter は [MIT ライセンス](LICENSE) です。依存ライブラリのライセンス、fbconverter と修正版 DLL の対応ソース、ビルド手順は配布 ZIP に含まれます。
